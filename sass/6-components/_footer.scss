@@ -42,32 +42,30 @@ footer .logo{
   text-align: center;
 }
 
-.carousel{
+.carousel {
   display: flex;
-  height: 160%; 
-  justify-self: center;   
-  margin-left: 1rem;              
+  justify-self: center;
+  margin-left: 1rem;
   margin-right: 1rem;
-  min-width: 0;         
-  overflow: hidden;
+  min-width: 0;
   width: 55%;
-  mask-image: linear-gradient(to right, transparent, #000 7% 93%, transparent);
-   scroll-behavior: smooth;
-}
+  height: 130%;         
 
+  overflow-x: auto;           // real scroll container, so scroll buttons work
+  overflow-y: hidden;
+  scrollbar-width: none;      // hide the scrollbar (Firefox)
+  scroll-behavior: smooth;    // smooth scrolling for the buttons only
+  anchor-name: --carousel;    // so the buttons can be positioned on it
+
+  mask-image: linear-gradient(to right, transparent, #000 7% 93%, transparent);
+}
 .carousel::scroll-button(*){
     align-self: anchor-center;
 
 }
 
  .carousel::scroll-button(right), .carousel::scroll-button(left){
-  content: '>';
-  // position: fixed;
-  //   width: 3rem;
-  //   height: 2rem;
-  //   bottom: -79rem;
-  //   right: 57rem;
-   background-color: $primary_color;
+    background-color: $primary_color;
     border: none;
     border-radius: $btn_shape;
     box-shadow: $icn_shadow;
@@ -77,13 +75,14 @@ footer .logo{
     font-weight: $font_bold;
     margin-top: 9px;
     padding: 8px 15px;
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: fixed;
+    position-anchor: --carousel;
+    top: anchor(center);
+    translate: 0 -50%;
 }
 
-.carousel::scroll-button(left){
-  content: '<';
-   left: -22px;
-}
+.carousel::scroll-button(left)  { content: "‹" / "Précédent"; left: anchor(left);  translate: -1rem  -50%;}
+.carousel::scroll-button(right) { content: "›" / "Suivant";   right: anchor(right); translate: 1rem -50%;}
 
 .carousel::-webkit-scrollbar{
   display: none;
@@ -130,7 +129,7 @@ footer .logo{
 
 .group{
   align-items: center;
-  // animation: spin 40s infinite linear;
+  //  animation: spin 40s infinite linear;
   display: flex;
   flex-shrink: 0; 
   gap: 1em;
@@ -143,6 +142,7 @@ footer .logo{
 }
 
 .group:nth-child(2){
+  margin-left: 7rem;
 }
 
 .group a {
@@ -155,6 +155,7 @@ footer .logo{
   font-weight: bold; 
   gap: 0.25rem;
   height: auto;
+  width: 28%;
   margin: 0;       
   white-space: nowrap;
 }
@@ -243,6 +244,14 @@ footer .logo{
     margin-top: 1.6rem;
   }
   
+  .carousel{
+    height: 190%;
+  }
+
+  .carousel::scroll-button(*){
+    top: calc(anchor(center) - 1.5rem);
+  }
+
   .footer-images{
     height: 2rem;
     margin-bottom: 2rem;
@@ -255,9 +264,17 @@ footer .logo{
   }
 
   .group img{
-    height: 2rem;
+    height: 3rem;
   }
 
+  .group a{
+    width: 23%;
+  }
+
+  .group:nth-child(2){
+  margin-left: 0rem;
+}
+  
   .portfolio li{
     margin-left: 10px;
   }
