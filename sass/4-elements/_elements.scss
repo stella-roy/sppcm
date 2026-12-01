@@ -88,6 +88,11 @@ ol, ul {
     margin: 0;
 }
 
+option:hover {
+    background-color: $primary_color;
+    color: $light_text;
+}
+
 p {
     font-size: $fs_md;
 }
@@ -97,6 +102,23 @@ section {
     padding: 1rem 1.5rem 2rem; /* Espace pour garder les ombres */
 
     padding-bottom: 20px;
+}
+
+select {
+    background-color: $bg_color;
+    border: 3.5px solid $primary_color;
+    border-radius: $btn_shape;
+    box-shadow: $icn_shadow;
+    color: $dark_text;
+    font-weight: $font_bold;
+    margin-top: 9px;
+    padding: 8px 15px;
+    text-decoration: none;
+}
+
+select:focus,
+select:active {
+  outline: none;
 }
 
 /* Style de tailles tablette */

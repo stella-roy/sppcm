@@ -31,6 +31,16 @@ get_header();
     <div class="wrapper">
         <h2>Infolettres</h2>
 
+        <div class="btn-archive-container">
+            <button class="btn-archive">
+                <a>Archive des infolettres</a>
+            </button>
+        </div>
+
+        <!-- Filtre -->
+        <input type="checkbox" id="f-design" class="filtre-input" hidden>
+        <label for="f-design" class="filtre-label">Design</label>
+
         <!-- Conteneur de tailles adaptatifs -->
         <section class="container-infolettre">
 
