@@ -52,7 +52,8 @@
     </a>
 
 
-      <?php wp_reset_query();   // Restore global post data stomped by the_post(). ?>
+      <?php wp_reset_query(); ?>
+      
 
 
       <div class="reseauSociaux">
