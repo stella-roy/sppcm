@@ -215,7 +215,7 @@ $lien_infolettres = $page_infolettres ? get_page_link($page_infolettres->ID) : '
             <div class="btn-archive-container">
                 <button class="btn-archive">
                     <a href="<?php echo esc_url($lien_infolettres); ?>" >
-                        Archive des infolettres...
+                        Archive des infolettres
                     </a>
                 </button>
 
