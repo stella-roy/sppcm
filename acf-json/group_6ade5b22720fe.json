@@ -5,7 +5,7 @@
         {
             "key": "field_6ade5b2346af1",
             "label": "Image",
-            "name": "comite_image",
+            "name": "image_comite",
             "aria-label": "",
             "type": "image",
             "instructions": "",
@@ -117,7 +117,7 @@
             "label": "Description",
             "name": "description_comite",
             "aria-label": "",
-            "type": "text",
+            "type": "textarea",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -126,12 +126,12 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Description",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
+            "rows": "",
             "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "new_lines": ""
         }
     ],
     "location": [
@@ -148,12 +148,26 @@
     "style": "default",
     "label_placement": "top",
     "instruction_placement": "label",
-    "hide_on_screen": "",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "revisions",
+        "slug",
+        "author",
+        "format",
+        "page_attributes",
+        "featured_image",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
     "active": true,
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794786705
+    "modified": 1796163477
 }

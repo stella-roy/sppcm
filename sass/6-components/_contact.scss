@@ -1,5 +1,6 @@
 @use "../1-settings/variables" as *;
 
+//Style éléments principaux
 .contact {
   display: flex;
   flex-direction: column;
@@ -21,16 +22,27 @@
 
   @media (min-width: 768px) {
     ul {
-      flex-direction: row;
       margin: auto;
       padding: 1rem;
-      justify-content: space-between;   
+      justify-content: space-between;
+      width: 80%;
     }
+
+    a, li, ul{
+        font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1024px){
+         flex-direction: row;
+     flex-wrap: wrap;
   }
 }
 
+//Style titre
   .contact-titre {
     font-size: 24px;
     font-weight: $font_bold;
+    padding: 1.5rem;
     text-align: center;
   }
