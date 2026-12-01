@@ -253,7 +253,6 @@ header .custom-logo {
   .menu-item:hover .sub-menu {
     display: flex;
     // height: 100%;
-
     // align-items: center;
     gap: 0;
   }
@@ -270,6 +269,7 @@ header .custom-logo {
     background: $color_active;
     border-bottom-right-radius: 20px;
     border-bottom-left-radius: 20px;
+    z-index: 5;
   }
 
   header ul .sub-menu a {
@@ -380,7 +380,7 @@ header {
   }
 
   .menu-item-2409::after {
-    background: none;
+    display: none;
   }
 
   .search-form {
@@ -428,6 +428,16 @@ header {
 
   header .navigation {
     translate: -25%;
+  }
+
+  header .navigation::after{
+    background-color: $secondary_color;
+  content: "";
+  display: block;
+  height: 40%;
+  position: absolute;
+  right: 0;
+  width: 50%;
   }
 
   header .navigation a {
