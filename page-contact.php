@@ -16,11 +16,8 @@
 get_header();
 ?>
 
-<?php
-    the_title();
-    the_content();
-    // aksjdka
-?>
+<div class="contact-titre"><?php the_title(); ?></div>
+<div class="contact"><?php the_content(); ?></div>
 
 <?php
 get_footer();

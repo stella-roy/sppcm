@@ -1,30 +1,36 @@
 @use "../1-settings/variables" as *;
 
-section {
-  border: red 2px solid;
-  border-bottom-right-radius: 20px;
-  border-top-left-radius: 20px;
+.contact {
   display: flex;
-  margin: auto;
-  margin-bottom: 1rem;
-  padding: 1rem;
-  width: 80%;
+  flex-direction: column;
 
-  li:first-child {
-    font-weight: bold;
-  }
+  ul {
+    border: $secondary_color 5px solid;
+    border-bottom-right-radius: 100px;
+    border-top-left-radius: 100px;
 
-  li {
-    padding: 0.5em;
-  }
-}
-
-@media (min-width: 768px) {
-  section {
-    flex-direction: row;
     margin: auto;
+    margin-bottom: 1rem;
     padding: 1rem;
-    justify-content: space-between;
-    width: 50%;
+    width: 90%;
+
+    a, li, ul{
+        font-size: 24px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    ul {
+      flex-direction: row;
+      margin: auto;
+      padding: 1rem;
+      justify-content: space-between;   
+    }
   }
 }
+
+  .contact-titre {
+    font-size: 24px;
+    font-weight: $font_bold;
+    text-align: center;
+  }
