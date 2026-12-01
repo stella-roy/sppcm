@@ -1,0 +1,30 @@
+@use "../1-settings/variables" as *;
+
+section {
+  border: red 2px solid;
+  border-bottom-right-radius: 20px;
+  border-top-left-radius: 20px;
+  display: flex;
+  margin: auto;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  width: 80%;
+
+  li:first-child {
+    font-weight: bold;
+  }
+
+  li {
+    padding: 0.5em;
+  }
+}
+
+@media (min-width: 768px) {
+  section {
+    flex-direction: row;
+    margin: auto;
+    padding: 1rem;
+    justify-content: space-between;
+    width: 50%;
+  }
+}

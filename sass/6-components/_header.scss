@@ -430,15 +430,15 @@ header {
     translate: -25%;
   }
 
-  header .navigation::after{
-    background-color: $secondary_color;
-  content: "";
-  display: block;
-  height: 40%;
-  position: absolute;
-  right: 0;
-  width: 50%;
-  }
+  // header #menu-item-2409::after{
+  //   background-color: $secondary_color;
+  // content: "patate";
+  // display: flex ;
+  // height: 30%;
+  // position: absolute;
+  // right: 0;
+  // width: 50%;
+  // }
 
   header .navigation a {
     font-size: 16px;
