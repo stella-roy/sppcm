@@ -1,0 +1,16 @@
+@use '../1-settings/variables' as *;
+
+.filtre-input {
+    display: block;
+}
+
+.btn-filtre {
+    background-color: transparent;
+	border-radius: $btn_shape;
+	border: 3.5px solid $primary_color;
+    color: $dark_text;
+	display: inline-block;
+	cursor: pointer;
+	font-family: $font;
+    padding: 4px 20px;
+}

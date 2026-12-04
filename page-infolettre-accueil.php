@@ -39,7 +39,13 @@ get_header();
 
         <!-- Filtre -->
         <input type="checkbox" id="f-design" class="filtre-input" hidden>
-        <label for="f-design" class="filtre-label">Design</label>
+        <label for="f-design">
+            <div class="btn-filtre">
+                Hello
+            </div>
+            <div>option 1</div>
+            <div>option 2</div>
+        </label>
 
         <!-- Conteneur de tailles adaptatifs -->
         <section class="container-infolettre">
