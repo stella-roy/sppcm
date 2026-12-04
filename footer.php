@@ -1,98 +1,76 @@
+<!-- QUERIES -->
+<!-- LIENS EXTERNES -->
+<?php
+$query_externes = new WP_Query([
+  'posts_per_page' => -1,
+  'post_type'      => 'lien-externe',
+]);
+
+$query_reseaux = new WP_Query([
+  'posts_per_page' => -1,
+  'post_type'      => 'lien-reseau',
+]);
+?>
+
 <footer>
- <div class="footer-images">
-  
+  <div class="section-haut">
+    <div class="footer-images">
+      <?php if ($query_externes->have_posts()) : ?>
         <div class="carousel">
-
-            <div class="group">
-              
-                <a href="https://www.frontcommun.org/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/FC-300x111-1.jpg" alt="" />
-                  <p>Front commun</p> 
+          <?php for ($i = 0; $i < 2; $i++) : ?>
+            <div class="group" <?php echo ($i === 1) ? 'aria-hidden="true"' : ''; ?>>
+              <?php while ($query_externes->have_posts()) : $query_externes->the_post(); ?>
+                <?php
+                $data  = get_fields();
+                $titre = get_the_title();
+                $image = $data['lien_externe_image'] ?? '';
+                $lien  = $data['lien_externe_lien'] ?? '';
+                ?>
+                <a href="<?php echo esc_url($lien); ?>" target="_blank" rel="noopener noreferrer">
+                  <img class="card" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" />
+                  <p><?php echo esc_html($titre); ?></p>
                 </a>
-                <a href="https://fneeq.qc.ca/fr/accueil/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/NEGO_bandeau_vert-mains-300x111-1.jpg" alt="" />
-                  <p>FNEEQ</p>
-                </a>
-                <a href="https://secteurpublic.quebec/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/bonbord-300x111-1.png" alt="" />
-                  <p>Le secteur public CSN</p>
-                </a>
-                <a href="https://www.nonauxhausses.org/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/logomainrougeside-2-768x284-1-300x111.png" alt="" />
-                  <p>Coalition Main Rouge</p>
-                </a>
-
+              <?php endwhile; ?>
+              <?php $query_externes->rewind_posts(); ?>
             </div>
+          <?php endfor; ?>
+        </div>
+        <?php wp_reset_postdata(); ?>
+      <?php endif; ?>
+    </div>
 
-            <div aria-hidden class="group">
-              
-                <a href="https://www.frontcommun.org/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/FC-300x111-1.jpg" alt="" />
-                  <p>Front commun</p> 
-                </a>
-                <a href="https://fneeq.qc.ca/fr/accueil/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/NEGO_bandeau_vert-mains-300x111-1.jpg" alt="" />
-                  <p>FNEEQ</p>
-                </a>
-                <a href="https://secteurpublic.quebec/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/bonbord-300x111-1.png" alt="" />
-                  <p>Le secteur public CSN</p>
-                </a>
-                <a href="https://www.nonauxhausses.org/" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/logomainrougeside-2-768x284-1-300x111.png" alt="" />
-                  <p>Coalition Main Rouge</p>
-                </a>
-              
-            </div>
-           
-          </div>
- 
-    <a href="http://localhost/sppcm_5w5/">
-      <img class="logo" src="http://localhost/sppcm_5w5/wp-content/uploads/2018/02/cropped-cropped-sppcm_logo_rgb-1.png" alt="SPPCM LOGO">
-    </a>
+    <div class="logo">
+      <?php the_custom_logo(); ?>
+    </div>
 
-
-      <?php wp_reset_query(); ?>
-      
-
-
-      <div class="reseauSociaux">
-        <a href="https://www.csn.qc.ca/" target="_blank" rel="noopener noreferrer">
-          <img src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/csnLogo.png">
-        </a>
-        <a href="https://fneeq.qc.ca/fr/accueil/" target="_blank" rel="noopener noreferrer">
-          <img src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/FNEEQ-logo.png">
-        </a>
-        <a href="mailto:sppcm@cmaisonneuve.qc.ca" target="_blank" rel="noopener noreferrer">
-          <img src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/mail-logo.png">
-        </a>
-        <a href="https://www.facebook.com/SPPCMaisonneuve#" target="_blank" rel="noopener noreferrer">
-          <img src="http://localhost/sppcm_5w5/wp-content/uploads/2026/11/facebook-logo.png">
-        </a>
-      </div>
-
-  </div>   
-
-    <div class="copyright">
+    <div class="reseauSociaux">
+      <?php if ($query_reseaux->have_posts()) : ?>
+        <?php while ($query_reseaux->have_posts()) : $query_reseaux->the_post(); ?>
           <?php
-        /**
-         * Texte de présentation du syndicat dans le pied de page,en préservant les retours à la ligne.
-         */
-    ?>
+          $data  = get_fields();
+          $image = $data['lien_reseau_image'] ?? '';
+          $lien  = $data['lien_reseau_lien'] ?? '';
+          ?>
+          <a href="<?php echo esc_url($lien); ?>" target="_blank" rel="noopener noreferrer">
+            <img src="<?php echo esc_url($image); ?>" alt="" />
+          </a>
+        <?php endwhile; ?>
+        <?php wp_reset_postdata(); ?>
+      <?php endif; ?>
+    </div>
+  </div>
+
+  <div class="copyright">
     <div>
-        <?php echo nl2br( esc_html( get_theme_mod( 'sppcm_presentation_syndicat_footer' ) ) ); ?>
+      <?php echo nl2br(esc_html(get_theme_mod('sppcm_presentation_syndicat_footer'))); ?>
     </div>
 
-      <!-- <p> Copyright &copy; 2026 SPPCM - Tous droits réservés.</p> -->
-
-      <ul class="portfolio">
-        <li><a href="https://www.behance.net/stellaroy2" target="_blank" rel="noopener noreferrer">Stella Roy</a></li>
-        <li><a href="https://linktr.ee/thomasguenette" target="_blank" rel="noopener noreferrer">Thomas Guenette</a></li>
-        <li><a href="https://www.behance.net/wichardjean-ba2" target="_blank" rel="noopener noreferrer">Wichardson Jean-Baptiste</a></li>
-        <li><a href="https://www.artstation.com/tilidia" target="_blank" rel="noopener noreferrer">Yasmine Guezi</a></li>
-        <li><a href="https://www.behance.net/xavierrmy1" target="_blank" rel="noopener noreferrer">Xavier Rémy</a></li>
-      </ul>
-
-    </div>
-
+    <ul class="portfolio">
+      <li><a href="https://www.behance.net/stellaroy2" target="_blank" rel="noopener noreferrer">Stella Roy</a></li>
+      <li><a href="https://linktr.ee/thomasguenette" target="_blank" rel="noopener noreferrer">Thomas Guenette</a></li>
+      <li><a href="https://www.behance.net/wichardjean-ba2" target="_blank" rel="noopener noreferrer">Wichardson Jean-Baptiste</a></li>
+      <li><a href="https://www.artstation.com/tilidia" target="_blank" rel="noopener noreferrer">Yasmine Guezi</a></li>
+      <li><a href="https://www.behance.net/xavierrmy1" target="_blank" rel="noopener noreferrer">Xavier Rémy</a></li>
+    </ul>
+  </div>
 </footer>

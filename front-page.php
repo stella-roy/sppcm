@@ -111,6 +111,9 @@ endif;
 // Récupération dynamique des liens d'archives par leur slug
 $page_infolettres = get_page_by_path('infolettre-accueil');
 $lien_infolettres = $page_infolettres ? get_page_link($page_infolettres->ID) : '#';
+
+$categorie_actualites = get_category_by_slug('actualite');
+$lien_actualites = $categorie_actualites ? get_category_link($categorie_actualites->term_id) : '#';
 ?>
 
 <main id="primary" class="site-main">
@@ -191,7 +194,7 @@ $lien_infolettres = $page_infolettres ? get_page_link($page_infolettres->ID) : '
             </div>
             <div class="btn-archive-container">
                 <button class="btn-archive">
-                    <a href="" target="_blank">Archive des actualités</a>
+                    <a href="<?php echo esc_url($lien_actualites); ?>" target="_blank">Archive des actualités</a>
                 </button>
             </div>
         </div>
