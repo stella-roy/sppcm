@@ -182,7 +182,7 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
                             <div class="date">
                                 <?php echo get_the_date('d F Y'); ?>
                             </div>
-                            <div class="container">
+                            <div class="container-btn">
                                 <button onclick="window.open('<?php echo esc_url($lien_article); ?>', '_blank', 'noopener,noreferrer')">
                                     Lire plus...
                                 </button>
@@ -209,7 +209,7 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
                     <?php echo wp_kses_post($resume_infolettre); ?>
                 </div>
 
-                <div class="container">
+                <div class="container-btn">
                     <button class="btn-sombre">
                         <a href="<?php echo esc_url($lien_infolettre); ?>" target="_blank" rel="noopener noreferrer">Lire plus...</a>
                     </button>
