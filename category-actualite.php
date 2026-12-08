@@ -35,6 +35,7 @@ $feedzy_query = new WP_Query($args_feedzy);
 ?>
 
 <h1>Actualités</h1>
+<div class = "archives-actualites">
 <div class="articles">
                 <!-- Articles -->
                 <?php if ($feedzy_query->have_posts()) : ?>
@@ -58,6 +59,7 @@ $feedzy_query = new WP_Query($args_feedzy);
                     <?php endwhile; ?>
                     <?php wp_reset_postdata(); ?>
                 <?php endif; ?>
+</div>
 </div>
 
 
