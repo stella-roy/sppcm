@@ -164,7 +164,7 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
     </section>
 
     <div class="wrapper">
-        <div class="actualités">
+        <div class="actualites">
             <!-- Titre -->
             <h1><?php echo esc_html($titre_actualites_accueil); ?></h1>
 
