@@ -27,11 +27,12 @@ button {
     border: none;
     border-radius: $btn_shape;
     box-shadow: $icn_shadow;
-    color: $light_text;
+    color: $color_lightest;
     cursor: pointer;
     font-size: 13px;
     font-weight: $font_bold;
     margin-top: 9px;
+    overflow-y: hidden;
     padding: 8px 15px;
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
