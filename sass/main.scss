@@ -24,7 +24,6 @@
 
 @use "1-settings/variables";
 
-@use "3-generic/reset";
 @use "3-generic/normalize";
 
 @use "4-elements/elements";
@@ -33,6 +32,7 @@
 
 @use "6-components/actualites";
 @use "6-components/containerbtn";
+@use "6-components/filtrecontenu";
 @use "6-components/footer";
 @use "6-components/header";
 @use "6-components/infolettre";
