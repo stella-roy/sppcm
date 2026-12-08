@@ -1,0 +1,18 @@
+@use '../1-settings/variables' as *;
+
+.btn-sombre {
+    background-color: $color_lightest;
+    border: none;
+    border-radius: $btn_shape;
+    box-shadow: $icn_shadow;
+    color: $primary-color;
+    font-weight: $font_bold;
+    margin-top: 9px;
+    padding: 8px 15px;
+    text-decoration: none;
+}
+
+.btn-sombre a {
+    color: $primary-color;
+    font-size: $fs_xs;
+}

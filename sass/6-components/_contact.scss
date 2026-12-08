@@ -4,45 +4,61 @@
 .contact {
   display: flex;
   flex-direction: column;
+  justify-content: space-around;
+  align-items: top;
+  padding: 0 max(16px, 8vw);
+  gap: 20px;
 
   ul {
     border: $secondary_color 5px solid;
     border-bottom-right-radius: 100px;
     border-top-left-radius: 100px;
-
-    margin: auto;
-    margin-bottom: 1rem;
     padding: 1rem;
     width: 90%;
 
-    a, li, ul{
-        font-size: 24px;
-    }
-  }
-
-  @media (min-width: 768px) {
+    a,
+    li,
     ul {
-      margin: auto;
-      padding: 1rem;
-      justify-content: space-between;
-      width: 80%;
+      font-size: 16px;
     }
 
-    a, li, ul{
-        font-size: 16px;
+    li {
+      display: flex;
+      flex-direction: row;
+    }
+
+    span {
+      display: block;
+      margin: 0 2% 0 2%;
+      width: 5%;
     }
   }
 
-  @media (min-width: 1024px){
-         flex-direction: row;
-     flex-wrap: wrap;
+  ul > :first-child {
+    font-size: 24px;
+    font-weight: $font_bold;
   }
 }
 
 //Style titre
-  .contact-titre {
-    font-size: 24px;
-    font-weight: $font_bold;
-    padding: 1.5rem;
-    text-align: center;
+.contact-titre {
+  font-size: 24px;
+  font-weight: $font_bold;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+  @media (min-width: 768px) {
+
+  }
+
+  @media (min-width: 1024px) {
+    .contact{
+      flex-direction: row;
+      flex-wrap: wrap;
+      ul{
+        width: 40%;
+      }
+    }
+
   }
