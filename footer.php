@@ -1,5 +1,7 @@
 <!-- QUERIES -->
 <!-- LIENS EXTERNES -->
+
+
 <?php
 $query_externes = new WP_Query([
   'posts_per_page' => -1,
@@ -15,29 +17,32 @@ $query_reseaux = new WP_Query([
 <footer>
   <div class="section-haut">
     <div class="footer-images">
-      <?php if ($query_externes->have_posts()) : ?>
-        <div class="carousel">
-          <?php for ($i = 0; $i < 2; $i++) : ?>
-            <div class="group" <?php echo ($i === 1) ? 'aria-hidden="true"' : ''; ?>>
-              <?php while ($query_externes->have_posts()) : $query_externes->the_post(); ?>
-                <?php
-                $data  = get_fields();
-                $titre = get_the_title();
-                $image = $data['lien_externe_image'] ?? '';
-                $lien  = $data['lien_externe_lien'] ?? '';
-                ?>
-                <a href="<?php echo esc_url($lien); ?>" target="_blank" rel="noopener noreferrer">
-                  <img class="card" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" />
-                  <p><?php echo esc_html($titre); ?></p>
-                </a>
-              <?php endwhile; ?>
-              <?php $query_externes->rewind_posts(); ?>
-            </div>
-          <?php endfor; ?>
+  <?php if ($query_externes->have_posts()) : ?>
+    <div class="carousel-wrapper" data-carousel>
+      <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Précédent">‹</button>
+
+      <div class="carousel" tabindex="0">
+        <div class="group">
+          <?php while ($query_externes->have_posts()) : $query_externes->the_post(); ?>
+            <?php
+            $data  = get_fields();
+            $titre = get_the_title();
+            $image = $data['lien_externe_image'] ?? '';
+            $lien  = $data['lien_externe_lien'] ?? '';
+            ?>
+            <a href="<?php echo esc_url($lien); ?>" target="_blank" rel="noopener noreferrer">
+              <img class="card" src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($titre); ?>" />
+              <p><?php echo esc_html($titre); ?></p>
+            </a>
+          <?php endwhile; ?>
         </div>
-        <?php wp_reset_postdata(); ?>
-      <?php endif; ?>
+      </div>
+
+      <button type="button" class="carousel-btn carousel-btn--next" aria-label="Suivant">›</button>
     </div>
+    <?php wp_reset_postdata(); ?>
+  <?php endif; ?>
+</div>
 
     <div class="logo">
       <?php the_custom_logo(); ?>

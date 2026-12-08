@@ -18,7 +18,7 @@ footer a:visited{
 
 
 footer nav a {
-  color: #fff;
+  color: #fff; 
   text-decoration: none;
 }
 
@@ -67,31 +67,62 @@ footer .logo {
   scroll-behavior: smooth;
   anchor-name: --carousel;
   mask-image: linear-gradient(to right, transparent, #000 7% 93%, transparent);
-}
-.carousel::scroll-button(*){
-    align-self: anchor-center;
-
+   padding-block: 1.5rem;
+  margin-block: -1.5rem;
 }
 
- .carousel::scroll-button(right), .carousel::scroll-button(left){
-    background-color: $primary_color;
-    border: none;
-    border-radius: $btn_shape;
-    box-shadow: $icn_shadow;
-    color: $light_text;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: $font_bold;
-    margin-top: 9px;
-    padding: 8px 15px;
-    position: fixed;
-    position-anchor: --carousel;
-    top: anchor(center);
-    translate: 0 -50%;
+
+// Généré avec Claude
+.carousel-wrapper {
+  position: relative;
+  overflow: visible; 
+  width: 90%;
+  min-width: 0;
 }
 
-.carousel::scroll-button(left)  { content: "‹" / "Précédent"; left: anchor(left);  translate: -1rem  -50%;}
-.carousel::scroll-button(right) { content: "›" / "Suivant";   right: anchor(right); translate: 1rem -50%;}
+.carousel-btn {
+  position: absolute;
+  top: 44%;
+  translate:0 -100%;
+  z-index: 2;
+  background-color: $primary_color;
+  border: none;
+  border-radius: $btn_shape;
+  box-shadow: $icn_shadow;
+  color: $light_text;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: $font_bold;
+  padding: 8px 15px;
+
+  &--prev { left: -1rem; }
+  &--next { right: -1rem; }
+}
+
+// .carousel::scroll-button(*){
+//     align-self: anchor-center;
+
+// }
+
+//  .carousel::scroll-button(right), .carousel::scroll-button(left){
+//     background-color: $primary_color;
+//     border: none;
+//     border-radius: $btn_shape;
+//     box-shadow: $icn_shadow;
+//     color: $light_text;
+//     cursor: pointer;
+//     font-size: 13px;
+//     font-weight: $font_bold;
+//     margin-top: 9px;
+//     padding: 8px 15px;
+//     position: fixed;
+//     position-anchor: --carousel;
+//     top: anchor(center);
+//     translate: 0 -50%;
+// }
+
+// .carousel::scroll-button(left)  { content: "‹" / "Précédent"; left: anchor(left);  translate: -1rem  -50%;}
+// .carousel::scroll-button(right) { content: "›" / "Suivant";   right: anchor(right); translate: 1rem -50%;}
 
 .carousel::-webkit-scrollbar{
   display: none;
@@ -133,6 +164,7 @@ footer .logo {
 }
 
 .footer-images {
+  overflow: visible;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -260,6 +292,12 @@ footer .logo {
     margin-top: 1.6rem;
   }
 
+  .carousel{
+    // width: 70%;
+  }
+
+  .carousel-wrapper { width: 70%; }
+
   .carousel::scroll-button(*) {
     top: calc(anchor(center) - 1.5rem);
   }
@@ -301,6 +339,12 @@ footer .logo {
     flex-direction: row;
     font-size: 0.7rem;
   }
+
+  .carousel{
+    // width: 60%;
+  }
+
+  .carousel-wrapper { width: 60%; }
 
   .footer-images img {
     height: 3rem;

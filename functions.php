@@ -38,6 +38,7 @@ add_action( 'wp_enqueue_scripts', 'underscores_child_assets' );
  * Utilise wp_enqueue_script_module() (disponible depuis WordPress 6.5), qui permet
  * d'utiliser directement la syntaxe import/export dans main.js sans bundler (webpack, etc.).
  */
+/*
 function underscores_child_scripts() {
 
     wp_enqueue_script_module(
@@ -48,6 +49,7 @@ function underscores_child_scripts() {
     );
 }
 add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
+*/
 
 
 /**
@@ -60,7 +62,6 @@ add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
  * séparément et déclarés comme dépendances dans le tableau ci-dessous pour garantir leur ordre
  * de chargement avant main.js.
  */
-/*
 function underscores_child_scripts() {
 
     wp_enqueue_script(
@@ -72,7 +73,6 @@ function underscores_child_scripts() {
     );
 }
 add_action( 'wp_enqueue_scripts', 'underscores_child_scripts' );
-*/
 
 /**
  * Redéfinit les emplacements de menus du thème parent.
@@ -176,4 +176,12 @@ function underscores_child_get_inline_svg( int $attachment_id ): string {
     return false === $svg ? '' : $svg;
 }
 
+
+wp_enqueue_script(
+  'footer-carousel',
+  get_template_directory_uri() . '/js/footer-carousel.js',
+  [],
+  '1.0',
+  ['in_footer' => true, 'strategy' => 'defer']
+);
 ?>
