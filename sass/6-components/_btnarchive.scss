@@ -9,26 +9,25 @@
 }
 
 .btn-archive {
-	background-color: $color_lightest;
-	border-radius: $btn_shape;
-	border: 3.5px solid $primary_color;
-	display: inline-block;
-	cursor: pointer;
-	font-family: $font;
+    background-color: transparent;
+    border-radius: $btn_shape;
+    border: 3.5px solid $primary_color;
+    display: inline-block;
+    cursor: pointer;
+    font-family: $font;
 
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-archive-container .btn-archive:hover{
+.btn-archive-container a .btn-archive:hover{
      border: 3.5px solid $primary_color;
      transform: scale(1.04);
  }
 
-.btn-archive-container .btn-archive a{
+.btn-archive-container a .btn-archive {
     color: $dark_text;
     text-align: center;
     font-family: $font;
     font-size:$fs_md;
     font-weight: $font_bold;
 }
-

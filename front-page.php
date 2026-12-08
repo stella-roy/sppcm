@@ -183,9 +183,11 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
                                 <?php echo get_the_date('d F Y'); ?>
                             </div>
                             <div class="container-btn">
-                                <button onclick="window.open('<?php echo esc_url($lien_article); ?>', '_blank', 'noopener,noreferrer')">
-                                    Lire plus...
-                                </button>
+                                <a href="<?php echo esc_url($lien_article); ?>" target="_blank" rel="noopener noreferrer">
+                                    <button>
+                                        Lire plus...
+                                    </button>
+                                </a>
                             </div>
                         </div>
                     <?php endwhile; ?>
@@ -193,9 +195,11 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
                 <?php endif; ?>
             </div>
             <div class="btn-archive-container">
-                <button class="btn-archive">
-                    <a href="<?php echo esc_url($lien_actualites); ?>" target="_blank">Archive des actualités</a>
-                </button>
+                <a href="<?php echo esc_url($lien_actualites); ?>">
+                    <button class="btn-archive">
+                            Archive des actualités
+                    </button>
+                </a>
             </div>
         </div>
 
@@ -216,12 +220,11 @@ $lien_actualites = $categorie_actualites ? get_category_link($categorie_actualit
                 </div>
             </div>
             <div class="btn-archive-container">
-                <button class="btn-archive">
-                    <a href="<?php echo esc_url($lien_infolettres); ?>" >
-                        Archive des infolettres
-                    </a>
-                </button>
-
+                <a href="<?php echo esc_url($lien_infolettres); ?>">
+                    <button class="btn-archive">
+                            Archive des infolettres
+                    </button>
+                </a>
             </div>
         </section>
     </div>

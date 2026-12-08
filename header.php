@@ -23,6 +23,7 @@
 		href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
 
 	<?php wp_head(); ?>
+	
 </head>
 
 <body <?php body_class(); ?>>
@@ -30,25 +31,40 @@
 	<div id="page" class="site">
 		<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'underscores'); ?></a>
 
-		<header id="masthead" class="site-header" data-header>
+	<?php
+/* Code PHP de dynamisation */
+
+// Prendre une infolettre (-1 = toutes)
+$args = array(
+    'posts_per_page' => 1,
+    'post_type'      => 'element_accueil',
+);
+
+// Faire une demande backend
+$the_query = new WP_Query($args);
+
+//var_dump($the_query);
+
+/* Un loop */
+if ($the_query->have_posts()) :
+    while ($the_query->have_posts()) : $the_query->the_post();
+
+        /* Obtenir les champs ACF de la base de données */
+        $data = get_fields();
+
+        /* Champs de l'infolettre  */
+        // Le titre est la date
+        $image_header  = $data['image_header'];
+
+    endwhile;
+    wp_reset_postdata();
+endif;
+?>
+		<header id="masthead" class="site-header" data-header style="--bg-image: url('<?php echo esc_url($image_header) ?>')">
 			<div class="site-branding">
 				<?php
 				the_custom_logo();
-				if (is_front_page() && is_home()) :
 				?>
-					<h1 class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a></h1>
-				<?php
-				else :
-				?>
-					<p class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a></p>
-				<?php
-				endif;
-				$underscores_description = get_bloginfo('description', 'display');
-				if ($underscores_description || is_customize_preview()) :
-				?>
-					<p class="site-description"><?php echo $underscores_description; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped 
-												?></p>
-				<?php endif; ?>
 			</div><!-- .site-branding -->
 
 			<div class="header-droite">
