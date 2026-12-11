@@ -29,23 +29,23 @@ get_header();
 
 <main id="primary" class="site-main">
     <div class="wrapper">
-        <h2>Infolettres</h2>
 
-        <div class="btn-archive-container">
-            <button class="btn-archive">
-                <a>Archive des infolettres</a>
-            </button>
-        </div>
+        <div class="space-between">
 
-        <!-- Filtre -->
-        <input type="checkbox" id="f-design" class="filtre-input" hidden>
-        <label for="f-design">
-            <div class="btn-filtre">
-                Hello
+            <h2>Infolettres</h2>
+
+            <div class="btn-archive-container">
+            
+                <input type="checkbox" id="f-design" class="filtre-input" hidden>
+                <label for="f-design">
+                    <div class="btn-filtre">
+                        Hello
+                    </div>
+                    <div class="filtre-option">option 1</div>
+                    <div class="filtre-option">option 2</div>
+                </label>
             </div>
-            <div>option 1</div>
-            <div>option 2</div>
-        </label>
+        </div>
 
         <!-- Conteneur de tailles adaptatifs -->
         <section class="container-infolettre">
