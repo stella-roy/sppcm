@@ -36,13 +36,18 @@ get_header();
 
             <div class="btn-archive-container">
             
-                <input type="checkbox" id="f-design" class="filtre-input" hidden>
+                <input type="checkbox" id="f-design" class="filtre-input">
                 <label for="f-design">
-                    <div class="btn-filtre">
-                        Hello
+                    <div class="btn-filtre">2026-2027</div>
+                    <div class="filtre-hidden">
+                        <div class="filtre-option">2025-2026</div>
+                        <div class="filtre-option">2024-2025</div>
+                        <div class="filtre-option">2023-2024</div>
+                        <div class="filtre-option">2022-2023</div>
+                        <div class="filtre-option">2021-2022</div>
+                        <div class="filtre-option">2020-2021</div>
+                        <div class="filtre-option">2019-2020</div>
                     </div>
-                    <div class="filtre-option">option 1</div>
-                    <div class="filtre-option">option 2</div>
                 </label>
             </div>
         </div>

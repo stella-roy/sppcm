@@ -1,17 +1,19 @@
 @use '../1-settings/variables' as *;
 
 .filtre-input {
-    display: hidden;
+    display: block;
 }
 
 .btn-archive-container div {
 	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	overflow-y: hidden;
 	user-select: none;         /* Standard */
 	-webkit-user-select: none; /* Safari / iOS */
 }
 
-.btn-archive-container div:hover {
+.btn-archive-container .filtre-option:hover {
 	transform: scale(1.04);
+	overflow-y: hidden;
 }
 
 .btn-archive-container label {
@@ -27,4 +29,16 @@
 	cursor: pointer;
 	font-family: $font;
     padding: 4px 20px;
+}
+
+.filtre-input:checked + label .filtre-hidden {
+  display: block;
+}
+
+.filtre-hidden {
+	display: none;
+}
+
+.filtre-option {
+	text-align: center;
 }
