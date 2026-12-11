@@ -1,11 +1,25 @@
 @use '../1-settings/variables' as *;
 
 .filtre-input {
-    display: block;
+    display: hidden;
+}
+
+.btn-archive-container div {
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	user-select: none;         /* Standard */
+	-webkit-user-select: none; /* Safari / iOS */
+}
+
+.btn-archive-container div:hover {
+	transform: scale(1.04);
+}
+
+.btn-archive-container label {
+	padding: 12px;
 }
 
 .btn-filtre {
-    background-color: transparent;
+    background-color: $color_lightest;
 	border-radius: $btn_shape;
 	border: 3.5px solid $primary_color;
     color: $dark_text;

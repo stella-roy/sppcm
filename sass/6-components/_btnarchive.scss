@@ -1,15 +1,14 @@
 @use '../1-settings/variables' as *;
 
 .btn-archive-container{
+    align-items: center;
     display: flex;
     justify-content: flex-end;
-    align-items: center;
-    width: 100%;
     overflow: visible;
 }
 
 .btn-archive {
-    background-color: transparent;
+    background-color: $color_lightest;
     border-radius: $btn_shape;
     border: 3.5px solid $primary_color;
     display: inline-block;
@@ -17,6 +16,12 @@
     font-family: $font;
 
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-archive-container a .btn-archive:focus{
+    outline: none;
+    border: 3.5px solid $primary_color;
+    transform: scale(1.04);
 }
 
 .btn-archive-container a .btn-archive:hover{

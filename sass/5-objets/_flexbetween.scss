@@ -1,0 +1,13 @@
+@use '../1-settings/variables' as *;
+
+.space-between {
+    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $space_sm;
+    margin-top: $space_md;
+}
+
+.space-between h2{
+    padding-top: 12px;
+}
