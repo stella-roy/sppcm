@@ -19,6 +19,7 @@ header {
   height: 78px;
   overflow-x: visible;
   list-style: none;
+  position: relative;
 }
 
 header a:visited {
@@ -36,7 +37,8 @@ header hr {
   width: 60%;
 }
 
-header input {
+.cc-burger,
+.cc-search {
   display: none;
 }
 
@@ -71,7 +73,7 @@ header .bouton {
   overflow-x: visible;
   position: fixed;
   text-align: center;
-  top: 125px;
+  top: 115px;
   translate: 100%;
   transition: translate 500ms ease-in-out;
   width: 100%;
@@ -140,20 +142,33 @@ header .bouton {
   }
 }
 
-// .cc-search:checked ~ form {
-//   display: block;
-// }
+.cc-search:checked ~ .search-form {
+  display: flex;
+}
+
+.cc-search:checked ~ .navigation {
+  top: calc(115px + 72px);
+}
 
 .search-bar {
   overflow-x: visible;
 }
 
 .search-form {
+  display: none;
+  background-color: $bg_color;
   align-items: center;
-  display: flex;
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem;
+
+  // Positionnement directement sous le header
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  z-index: 10;
 }
 
 .search-form input[type="search"] {
@@ -185,7 +200,7 @@ header .custom-logo-link {
   display: flex;
   align-items: center;
   padding: 1%;
-  width: 30%;
+  width: 60%;
 }
 
 header .custom-logo {
@@ -226,7 +241,7 @@ header .custom-logo {
         rgba(129, 27, 24, 0.4) 75%,
         rgba(130, 27, 23, 0.4) 100%
       ),
-      url(http://localhost/sppcm/wp-content/uploads/2026/11/Wd9mu_tT1dFpJX-300x139.jpg)
+      var(--bg-image)
         no-repeat right;
     display: flex;
     gap: 2rem;
@@ -291,7 +306,7 @@ header .custom-logo {
     display: flex;
     align-items: center;
     padding: 1%;
-    width: 15%;
+    width: 60%;
   }
 
   header .custom-logo {
@@ -440,6 +455,10 @@ header {
   // width: 50%;
   // }
 
+  header .custom-logo {
+    width: 60%;
+  }
+
   header .navigation a {
     font-size: 16px;
   }
@@ -453,5 +472,22 @@ header {
 
   header ul .sub-menu a {
     font-size: 16 px;
+  }
+
+.search-form {
+    display: flex;
+    position: absolute;
+    top: 5.9rem;
+    right: 1rem;
+    left: auto;
+    width: auto;
+    background: none;
+    padding: 0;
+    z-index: 10;
+  }
+
+  .search-form input[type="search"] {
+    min-width: 180px;
+    height: 35px;
   }
 }

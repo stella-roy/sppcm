@@ -79,9 +79,10 @@ endif;
 			</div>
 			<input type="checkbox" id="burger" class="cc-burger" />
 			<input type="checkbox" id="search" class="cc-search" />
+			<?php get_search_form(); ?>
 
 			<nav id="site-navigation" class="navigation">
-				<?php get_search_form(); ?>
+				
 				<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false"><?php esc_html_e('Primary Menu', 'underscores'); ?></button>
 				<?php
 				wp_nav_menu(
