@@ -1,13 +1,16 @@
 @use '../1-settings/variables' as *;
 
 .space-between {
-    align-items: flex-start;
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: $space_sm;
-    margin-top: $space_md;
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $space_sm;
+  margin-top: $space_md;
+
+  /* IA : pour permettre l'ouverture du bouton de filtre */
+  overflow: visible;
 }
 
-.space-between h2{
-    padding-top: 12px;
+.space-between h2 {
+  padding-top: 12px;
 }
