@@ -94,6 +94,7 @@ footer .logo {
   font-size: 13px;
   font-weight: $font_bold;
   padding: 8px 15px;
+  z-index: 1;
 
   &--prev { left: -1rem; }
   &--next { right: -1rem; }
