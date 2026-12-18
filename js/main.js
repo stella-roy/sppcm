@@ -173,3 +173,41 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 });
+
+// Code généré par Gemini
+document.addEventListener('DOMContentLoaded', () => {
+  const parents = document.querySelectorAll('#primary-menu .menu-item-has-children');
+
+  parents.forEach((item) => {
+    const link = item.querySelector(':scope > a');
+    const subMenu = item.querySelector(':scope > .sub-menu');
+    if (!link || !subMenu) return;
+
+    // Créer le bouton flèche
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'submenu-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Ouvrir le sous-menu');
+    btn.innerHTML = '▾'; // Ou une icône SVG / Material Symbols
+
+    // Insérer le bouton juste après le lien <a>
+    link.after(btn);
+
+    // Ouvrir / fermer au clic sur la flèche
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#primary-menu')) {
+      parents.forEach((item) => {
+        item.classList.remove('is-open');
+        const btn = item.querySelector(':scope > .submenu-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+});
