@@ -1,9 +1,12 @@
 @use '../1-settings/variables' as *;
 
-/* IA : Pour regler les styles pour que les sousmenus du bouton s'affichent en absolute */
+/*
+IA : Pour regler les styles pour que les sousmenus du bouton s'affichent en absolute
+styles du bouton et animations non complètes alors fichier non utilise
+*/
 
 .filtre-input {
-  display: block;
+  display: none;
 }
 
 .btn-archive-container {
@@ -12,7 +15,7 @@
 
   label {
     display: inline-block;
-    padding: 12px;
+    padding: 12px 0;
   }
 
   div {
@@ -21,15 +24,19 @@
   }
 }
 
-.btn-filtre {
+.btn-filtre, .filtre-option {
   background-color: $color_lightest;
-  border-radius: $btn_shape;
+  border-radius: 2rem;
   border: 3.5px solid $primary_color;
+  box-shadow: $icn_shadow;
   color: $dark_text;
-  display: inline-block;
+  display: block;
   cursor: pointer;
   font-family: $font;
-  padding: 4px 20px;
+  font-size:$fs_md;
+  font-weight: $font_bold;
+  padding: 0.5rem 1.5rem;
+  text-align: center;
 }
 
 
@@ -41,16 +48,10 @@
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  z-index: 50;
   overflow: visible;
+  z-index: 0;
 }
 
 .btn-archive-container .filtre-input:checked ~ .filtre-hidden {
   display: block;
-}
-
-.filtre-option {
-  text-align: center;
-  padding: 4px 8px;
-  cursor: pointer;
 }
