@@ -248,6 +248,18 @@ header .custom-logo {
   display: none;
 }
 
+// Fix pour google chrome où le header est sous le menu de navigation 
+// Généré par Gemini
+@media (max-width: 767px) {
+  body.admin-bar .navigation {
+    top: calc(78px + 46px);
+  }
+
+  body.admin-bar .cc-search:checked ~ .navigation {
+    top: calc(78px + 46px + 72px);
+  }
+}
+
 /* Tablette */
 
 @media (min-width: 768px) {
@@ -255,6 +267,14 @@ header .custom-logo {
     font-size: 8px;
     margin: 0;
   }
+
+  body.admin-bar .navigation {
+  top: 0;
+}
+
+body.admin-bar .cc-search:checked ~ .navigation {
+  top: calc(78px + 46px + 72px);
+}
 
   header {
     background:
@@ -510,6 +530,7 @@ header .custom-logo {
 
   header .custom-logo {
     width: 60%;
+    max-width: 150px;
   }
 
   header .navigation a {
