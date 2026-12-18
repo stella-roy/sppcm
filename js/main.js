@@ -1,165 +1,174 @@
-/**
- * [ALTERNATIVE — désactivée] Point d'entrée pour les équipes qui n'utilisent pas
- * l'approche orientée objet (classes ES6) plus haut dans ce fichier.
- *
- * Pattern classique : attend que le DOM soit entièrement chargé et parsé (DOMContentLoaded)
- * avant d'exécuter le code, puis tout le JS de la page peut être écrit directement dans ce
- * callback (fonctions, manipulation du DOM, etc.) sans passer par des classes ni des imports
- * de modules séparés.
- *
- * À utiliser comme solution de repli au bloc d'import/instanciation de classe ci-dessus — pas en plus.
- */
-
-// Généré avec Claude
 document.addEventListener('DOMContentLoaded', () => {
 
-    console.log('main.js');
+  console.log('main.js');
 
-    document.querySelectorAll('[data-carousel]').forEach((root) => {
-  const carousel = root.querySelector('.carousel');
-  const group = carousel.querySelector('.group');
-  const prev = root.querySelector('.carousel-btn--prev');
-  const next = root.querySelector('.carousel-btn--next');
+  /* ==========================================================
+     Carrousel du footer (inchangé)
+     ========================================================== */
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const carousel = root.querySelector('.carousel');
+    const group = carousel.querySelector('.group');
+    const prev = root.querySelector('.carousel-btn--prev');
+    const next = root.querySelector('.carousel-btn--next');
 
-  // Clone the group for the seamless loop
-  const clone = group.cloneNode(true);
-  clone.setAttribute('aria-hidden', 'true');
-  clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
-  carousel.appendChild(clone);
+    // Clone the group for the seamless loop
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    carousel.appendChild(clone);
 
-  const SPEED = 0.2; // px per frame
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SPEED = 0.2; // px per frame
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let pos = 0;
-  let paused = reducedMotion;
-  let rafId = null;
+    let pos = 0;
+    let paused = reducedMotion;
+    let rafId = null;
 
-  // Distance after which the content repeats itself
-  const loopWidth = () => clone.offsetLeft - group.offsetLeft;
+    // Distance after which the content repeats itself
+    const loopWidth = () => clone.offsetLeft - group.offsetLeft;
 
-  const wrap = () => {
-    const w = loopWidth();
-    if (w > 0 && pos >= w) pos -= w;
-  };
-
-  const tick = () => {
-    if (!paused) {
-      pos += SPEED;
-      wrap();
-      carousel.scrollLeft = pos;
-    }
-    rafId = requestAnimationFrame(tick);
-  };
-
-  // Keep autoplay in sync after manual scrolling (buttons, touch, trackpad)
-  carousel.addEventListener('scroll', () => {
-    if (paused) {
-      pos = carousel.scrollLeft;
+    const wrap = () => {
       const w = loopWidth();
-      if (w > 0 && carousel.scrollLeft >= w) {
-        carousel.scrollLeft -= w;
-        pos = carousel.scrollLeft;
+      if (w > 0 && pos >= w) pos -= w;
+    };
+
+    const tick = () => {
+      if (!paused) {
+        pos += SPEED;
+        wrap();
+        carousel.scrollLeft = pos;
       }
-    }
-  }, { passive: true });
+      rafId = requestAnimationFrame(tick);
+    };
 
-  // Buttons
-  const step = () => carousel.clientWidth * 0.8;
-  prev.addEventListener('click', () => carousel.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => carousel.scrollBy({ left: step(), behavior: 'smooth' }));
-
-  // Pause on hover / focus / touch (like your .carousel:hover rule)
-  if (!reducedMotion) {
-    const pause = () => (paused = true);
-    const resume = () => { pos = carousel.scrollLeft; paused = false; };
-
-    root.addEventListener('mouseenter', pause);
-    root.addEventListener('mouseleave', resume);
-    root.addEventListener('focusin', pause);
-    root.addEventListener('focusout', resume);
-    root.addEventListener('touchstart', pause, { passive: true });
-    root.addEventListener('touchend', () => setTimeout(resume, 2000), { passive: true });
-
-    rafId = requestAnimationFrame(tick);
-  }
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Point d'entrée principal du thème — importe et instancie les composants JS.
- *
- * Approche actuelle (minimale) : import direct et instanciation manuelle d'une classe.
- * À mesure que le nombre de composants JS augmente, chaque nouveau composant nécessite
- * un import + une instanciation explicite ici. 
- * Voir le bloc alternatif plus bas pour un pattern qui automatise cette étape via un
- * mapping HTML → classe JS.
- */
-//import { Test } from './Test.js';
-
-//new Test();
-
-
-/**
- * [ALTERNATIVE — désactivée] Instanciation automatique des composants via data-attribute.
- *
- * Plutôt que d'importer et instancier chaque classe manuellement, ce pattern scanne le DOM
- * à la recherche de tout élément portant un attribut data-js-component (ex.
- * <div data-js-component="Carrousel">), puis instancie automatiquement la classe JS correspondante
- * en consultant classesMapping — un objet qui associe le nom utilisé dans le HTML (ex. "Carrousel")
- * à la classe JS importée (ex. { Carrousel: Carrousel, Accordion: Accordion }), défini dans
- * classMapping.js.
- *
- * Avantage : ajouter un composant ne demande plus qu'une entrée dans classesMapping,
- * pas une ligne d'instanciation manuelle par composant utilisé sur la page.
- *
- * IIFE (fonction auto-invoquée) : isole ce bloc de code dans son propre scope, pour éviter
- * de polluer le scope global avec les variables temporaires.
- */
-/*
-import { classesMapping } from './classMapping.js';
-
-
-(function() {
-    
-    let elComponents = document.querySelectorAll('[data-js-component]');
-
-    for (let i = 0, l = elComponents.length; i < l; i++) {
-
-        let datasetComponent = elComponents[i].dataset.jsComponent, 			// => string
-            elComponent = elComponents[i];
-
-        for (let key in classesMapping) {
-            if (datasetComponent == key) new classesMapping[datasetComponent](elComponent);
+    // Keep autoplay in sync after manual scrolling (buttons, touch, trackpad)
+    carousel.addEventListener('scroll', () => {
+      if (paused) {
+        pos = carousel.scrollLeft;
+        const w = loopWidth();
+        if (w > 0 && carousel.scrollLeft >= w) {
+          carousel.scrollLeft -= w;
+          pos = carousel.scrollLeft;
         }
+      }
+    }, { passive: true });
+
+    // Buttons
+    const step = () => carousel.clientWidth * 0.8;
+    prev.addEventListener('click', () => carousel.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => carousel.scrollBy({ left: step(), behavior: 'smooth' }));
+
+    // Pause on hover / focus / touch (like your .carousel:hover rule)
+    if (!reducedMotion) {
+      const pause = () => (paused = true);
+      const resume = () => { pos = carousel.scrollLeft; paused = false; };
+
+      root.addEventListener('mouseenter', pause);
+      root.addEventListener('mouseleave', resume);
+      root.addEventListener('focusin', pause);
+      root.addEventListener('focusout', resume);
+      root.addEventListener('touchstart', pause, { passive: true });
+      root.addEventListener('touchend', () => setTimeout(resume, 2000), { passive: true });
+
+      rafId = requestAnimationFrame(tick);
     }
-    
-})();
-*/
+  });
 
+  /* ==========================================================
+     Carrousel du comité exécutif
+     ========================================================== */
+  document.querySelectorAll('[data-vcarousel]').forEach((root) => {
+  const scope = root.closest('.comite__contenu');
+  const list = root.querySelector('.comite__liste');
+  const items = [...list.querySelectorAll('li')];
+  const up = root.querySelector('.comite__fleche--haut');
+  const down = root.querySelector('.comite__fleche--bas');
 
+  const photo = scope.querySelector('.comite__photo img');
+  const labels = scope.querySelector('.comite__labels');
+  const nom = scope.querySelector('.comite__nom');
+  const role = scope.querySelector('.comite__role');
+  const poste = scope.querySelector('.comite__poste');
+  const texte = scope.querySelector('.comite__texte');
+  const fade = [photo, labels, texte];
+
+  let index = 0;
+  let timer;
+
+  // Scroll so the selected item is centered in the list
+  const center = (item, behavior = 'smooth') => {
+    const top =
+      item.getBoundingClientRect().top - list.getBoundingClientRect().top +
+      list.scrollTop - (list.clientHeight - item.offsetHeight) / 2;
+    list.scrollTo({ top, behavior });
+  };
+
+  // Fill the photo and infos from the item's data attributes
+  const render = (item) => {
+    const d = item.dataset;
+    const fullName = `${d.prenom} ${d.nom}`.trim();
+
+    photo.src = d.image;
+    photo.alt = `Photo de ${fullName}`;
+    nom.textContent = fullName;
+    role.textContent = d.role;
+    poste.textContent = d.poste;
+
+    texte.replaceChildren(
+      ...(d.description || '')
+        .split(/\n+/)
+        .filter(Boolean)
+        .map((line) => {
+          const p = document.createElement('p');
+          p.textContent = line;
+          return p;
+        })
+    );
+  };
+
+  const select = (i, animate = true) => {
+    index = Math.min(Math.max(i, 0), items.length - 1);
+    const item = items[index];
+
+    items.forEach((li, n) => {
+      const active = n === index;
+      const link = li.querySelector('a');
+      li.classList.toggle('actif', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+
+    up.disabled = index === 0;
+    down.disabled = index === items.length - 1;
+
+    center(item, animate ? 'smooth' : 'auto');
+
+    // The active item changes height, so re-center once it has finished growing
+    item.querySelector('a').addEventListener('transitionend', () => center(item), { once: true });
+
+    if (!animate) return; // first person is already rendered by PHP
+
+    clearTimeout(timer);
+    fade.forEach((el) => el.classList.add('is-changing'));
+    timer = setTimeout(() => {
+      render(item);
+      const done = () => fade.forEach((el) => el.classList.remove('is-changing'));
+      if (photo.complete) done();
+      else photo.onload = photo.onerror = done;
+    }, 200);
+  };
+
+  up.addEventListener('click', () => select(index - 1));
+  down.addEventListener('click', () => select(index + 1));
+
+  items.forEach((li, n) => {
+    li.querySelector('a').addEventListener('click', (e) => {
+      e.preventDefault();
+      select(n);
+    });
+  });
+
+  select(0, false);
+});
+
+});

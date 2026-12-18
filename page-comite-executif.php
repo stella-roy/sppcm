@@ -1,82 +1,76 @@
 <?php
-
-/**
- * The main template file
- *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
- *
- * @package Underscores
- */
 get_header();
+
+$the_query = new WP_Query([
+  'posts_per_page' => -1,
+  'post_type'      => 'comite-executif',
+]);
 ?>
 
-<?php
-
-// args
-$args = array(
-  'posts_per_page'    => -1,
-  'post_type'     => 'comite-executif',
-);
-
-
-// query
-$the_query = new WP_Query($args);
-
-?>
 <main>
   <section class="comite wrapper">
-    <?php if ($the_query->have_posts()): ?>
-      <section class="comite-postes">
-        <button type="button"
-          class="comite-fleche comite-fleche--haut"
-          aria-label="Poste précédent">‹</button>
-        <ul class="comite-liste">
-          <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
-            <!-- <div class="carte-carrousel-comite"> -->
-              <li >
-              <img class="img-liste" src="<?php the_field('image_comite'); ?>" />
+    <?php if ($the_query->have_posts()) :
+      $first = $the_query->posts[0]->ID;
+      $first_name = trim(get_field('prenom_comite', $first) . ' ' . get_field('nom_comite', $first));
+    ?>
+      <h1>Comité exécutif</h1>
+
+      <div class="comite__contenu">
+
+        <!-- Liste des postes avec flèches -->
+        <nav class="comite__postes" aria-label="Postes du comité exécutif" data-vcarousel>
+          <button type="button" class="comite__fleche comite__fleche--haut" aria-label="Poste précédent">▲</button>
+
+          <ul class="comite__liste">
+            <?php $i = 0; while ($the_query->have_posts()) : $the_query->the_post(); ?>
+              <?php
+              $image  = get_field('image_comite');
+              $prenom = get_field('prenom_comite');
+              $nom    = get_field('nom_comite');
+              ?>
+              <li<?php echo $i === 0 ? ' class="actif"' : ''; ?>
+                  data-image="<?php echo esc_url($image); ?>"
+                  data-prenom="<?php echo esc_attr($prenom); ?>"
+                  data-nom="<?php echo esc_attr($nom); ?>"
+                  data-role="<?php echo esc_attr(get_field('role_comite')); ?>"
+                  data-poste="<?php echo esc_attr(get_field('poste_comite')); ?>"
+                  data-description="<?php echo esc_attr(get_field('description_comite')); ?>">
+                <a href="#"<?php echo $i === 0 ? ' aria-current="true"' : ''; ?>>
+                  <img src="<?php echo esc_url($image); ?>"
+                       alt="Photo de <?php echo esc_attr(trim($prenom . ' ' . $nom)); ?>">
+                  <p><?php echo esc_html(get_field('role_comite')); ?></p>
+                </a>
               </li>
-              <h2><?php the_field('role_comite'); ?></h2>
-            <!-- </div> -->
-          <?php endwhile; ?>
-        </ul>
-        <button type="button"
-          class="comite-fleche comite-fleche--bas"
-          aria-label="Poste suivant"></button>
-      </section>
-    <?php endif; ?>
+              <?php $i++; ?>
+            <?php endwhile; ?>
+          </ul>
 
-    <?php if ($the_query->have_posts()): ?>
-      <div class="comite-contenu">
-        <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
+          <button type="button" class="comite__fleche comite__fleche--bas" aria-label="Poste suivant">▼</button>
+        </nav>
 
-          <div class="comite-photo">
-            <img src="<?php the_field('image_comite'); ?>" />
+        <!-- Photo (first person, then filled by the script) -->
+        <div class="comite__photo">
+          <img src="<?php echo esc_url(get_field('image_comite', $first)); ?>"
+               alt="Photo de <?php echo esc_attr($first_name); ?>">
+        </div>
+
+        <!-- Informations -->
+        <article class="comite__infos">
+          <div class="comite__labels">
+            <h2 class="comite__nom"><?php echo esc_html($first_name); ?></h2>
+            <p class="comite__role"><?php echo esc_html(get_field('role_comite', $first)); ?></p>
+            <p class="comite__poste"><?php echo esc_html(get_field('poste_comite', $first)); ?></p>
           </div>
-          <article class="comite-infos">
-            <div class="comite-labels">
-              <h1><?php the_field('prenom_comite'); ?><?php the_field('nom_comite'); ?></h1>
-              <h2 class="comite-role"><?php the_field('role_comite'); ?></h2>
-              <h2 class="comite-poste"><?php the_field('poste_comite'); ?></h2>
-            </div>
-            <div class="comite-texte">
-              <p><?php the_field('description_comite'); ?></p>
-            </div>
-          </article>
 
-        <?php endwhile; ?>
+          <div class="comite__texte">
+            <?php echo wpautop(esc_html(get_field('description_comite', $first))); ?>
+          </div>
+        </article>
+
       </div>
+    <?php endif; ?>
+    <?php wp_reset_postdata(); ?>
   </section>
 </main>
-<?php endif; ?>
 
-<?php wp_reset_query();   // Restore global post data stomped by the_post(). 
-?>
-
-<?php
-get_footer();
+<?php get_footer(); ?>
