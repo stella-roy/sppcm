@@ -74,13 +74,16 @@
 }
 
 .prof-image {
-    max-width: 100vw;
+    width: 100vw;
+    max-width: 150vw;
     margin-left: calc(50% - 50vw);
     min-height: 75px;
     display: block;
     margin-top: 20px;
     object-fit: cover;
 }
+
+#titre {text-align: center;}
 
 /*Tablette*/
 @media screen and (min-width: 768px) {

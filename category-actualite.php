@@ -34,7 +34,7 @@ $args_feedzy = array(
 $feedzy_query = new WP_Query($args_feedzy);
 ?>
 
-<h1>Actualités</h1>
+<h1 id="titre">Actualités</h1>
 <div class = "archives-actualites">
 <div class="articles">
                 <!-- Articles -->
