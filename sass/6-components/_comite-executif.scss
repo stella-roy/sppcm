@@ -16,8 +16,12 @@
 }
 
 @keyframes comite-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; } 
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Cards */
@@ -27,11 +31,13 @@
 }
 
 .comite-liste li {
-  transition: height 0.3s ease, outline-color 0.3s ease;
+  transition:
+    height 0.3s ease,
+    outline-color 0.3s ease;
 }
 
 .comite-liste li.actif {
-  outline: 3px solid #96211c;   /* shows the selection in the tablet layout */
+  outline: 3px solid #96211c; /* shows the selection in the tablet layout */
 }
 
 .comite-fleche {
@@ -55,7 +61,7 @@
 
 @media (min-width: 1024px) {
   .comite-liste {
-    max-height: 26rem;          /* without a limit there's nothing to scroll */
+    max-height: 26rem; /* without a limit there's nothing to scroll */
     overflow-y: auto;
     scrollbar-width: none;
     scroll-behavior: smooth;
@@ -69,6 +75,12 @@
     flex-shrink: 0;
   }
 }
+
+// fin du code de Claude
+
+// main{
+//   min-height: 100vh;
+// }
 
 .comite-contenu {
   display: grid;
@@ -109,7 +121,6 @@
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  background: #d9d9d9;
 }
 
 .comite-poste {
@@ -135,11 +146,20 @@
 }
 
 @media (min-width: 768px) {
+  .comite-postes .comite-role {
+    color: red;
+    position: absolute;
+    transform: translateY(-100%);
+    width: 10%;
+    font-size: 16px;
+  }
+
   .comite-contenu {
     grid-template-columns: 1fr 1fr;
     column-gap: 2.5rem;
     row-gap: 2rem;
     padding: 0 30px;
+    overflow: hidden;
   }
 
   .comite-fleche {
@@ -183,7 +203,6 @@
   .comite-liste li {
     flex: 1;
     min-width: 0;
-    background: #d9d9d9;
   }
 
   .comite-liste .img-liste {
@@ -295,12 +314,10 @@
     display: block;
     width: 100%;
     height: 95px;
-    background: #d9d9d9;
   }
 
   .comite-liste li.actif {
     height: 205px;
-    background: #d9d9d9;
   }
 
   .comite-liste .img-liste {
@@ -354,4 +371,3 @@
     overflow-wrap: break-word;
   }
 }
-

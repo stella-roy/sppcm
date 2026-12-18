@@ -19,7 +19,7 @@ $the_query = new WP_Query([
 
         <!-- Liste des postes avec flèches -->
         <nav class="comite-postes" aria-label="Postes du comité exécutif" data-vcarousel>
-          <button type="button" class="comite-fleche comite-fleche--haut" aria-label="Poste précédent">▲</button>
+          <button type="button" class="comite-fleche comite-fleche--haut" aria-label="Poste précédent"></button>
 
           <ul class="comite-liste">
             <?php $i = 0; while ($the_query->have_posts()) : $the_query->the_post(); ?>
@@ -28,7 +28,7 @@ $the_query = new WP_Query([
               $prenom = get_field('prenom_comite');
               $nom    = get_field('nom_comite');
               ?>
-              <li<?php echo $i === 0 ? ' class="actif"' : ''; ?>
+              <li class="img-liste" <?php echo $i === 0 ? ' class="actif"' : ''; ?>
                   data-image="<?php echo esc_url($image); ?>"
                   data-prenom="<?php echo esc_attr($prenom); ?>"
                   data-nom="<?php echo esc_attr($nom); ?>"
@@ -38,14 +38,14 @@ $the_query = new WP_Query([
                 <a href="#"<?php echo $i === 0 ? ' aria-current="true"' : ''; ?>>
                   <img src="<?php echo esc_url($image); ?>"
                        alt="Photo de <?php echo esc_attr(trim($prenom . ' ' . $nom)); ?>">
-                  <p><?php echo esc_html(get_field('role_comite')); ?></p>
+                  <p class="comite-role"><?php echo esc_html(get_field('role_comite')); ?></p>
                 </a>
               </li>
               <?php $i++; ?>
             <?php endwhile; ?>
           </ul>
 
-          <button type="button" class="comite-fleche comite-fleche--bas" aria-label="Poste suivant">▼</button>
+          <button type="button" class="comite-fleche comite-fleche--bas" aria-label="Poste suivant"></button>
         </nav>
 
         <!-- Photo (first person, then filled by the script) -->
