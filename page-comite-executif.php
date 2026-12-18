@@ -6,7 +6,7 @@ $the_query = new WP_Query([
   'post_type'      => 'comite-executif',
 ]);
 ?>
-
+<!-- généré avec claude -->
 <main>
   <section class="comite wrapper">
     <?php if ($the_query->have_posts()) :

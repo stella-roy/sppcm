@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================
      Carrousel du comité exécutif
      ========================================================== */
+  // généré avec claude
   document.querySelectorAll('[data-vcarousel]').forEach((root) => {
   const scope = root.closest('.comite__contenu');
   const list = root.querySelector('.comite__liste');
