@@ -31,22 +31,24 @@ $the_query = new WP_Query($args);
 <main>
   <section class="comite wrapper">
     <?php if ($the_query->have_posts()): ?>
-      <section class="comite-contenu">
-      <button type="button"
-        class="comite-fleche comite-fleche--haut"
-        aria-label="Poste précédent">‹</button>
-      <div class="comite-liste">
-        <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
-          <div class="carte-carrousel-comite">
-            <img class="img-liste" src="<?php the_field('image_comite'); ?>" />
-            <h2><?php the_field('role_comite'); ?></h2>
-          </div>
-        <?php endwhile; ?>
-      </div>
-      <button type="button"
-        class="comite-fleche comite-fleche--bas"
-        aria-label="Poste suivant"></button>
-        </section>
+      <section class="comite-postes">
+        <button type="button"
+          class="comite-fleche comite-fleche--haut"
+          aria-label="Poste précédent">‹</button>
+        <ul class="comite-liste">
+          <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
+            <!-- <div class="carte-carrousel-comite"> -->
+              <li >
+              <img class="img-liste" src="<?php the_field('image_comite'); ?>" />
+              </li>
+              <h2><?php the_field('role_comite'); ?></h2>
+            <!-- </div> -->
+          <?php endwhile; ?>
+        </ul>
+        <button type="button"
+          class="comite-fleche comite-fleche--bas"
+          aria-label="Poste suivant"></button>
+      </section>
     <?php endif; ?>
 
     <?php if ($the_query->have_posts()): ?>
@@ -62,8 +64,8 @@ $the_query = new WP_Query($args);
               <h2 class="comite-role"><?php the_field('role_comite'); ?></h2>
               <h2 class="comite-poste"><?php the_field('poste_comite'); ?></h2>
             </div>
-            <div  class="comite-texte">
-            <p><?php the_field('description_comite'); ?></p>
+            <div class="comite-texte">
+              <p><?php the_field('description_comite'); ?></p>
             </div>
           </article>
 
