@@ -15,13 +15,13 @@ $the_query = new WP_Query([
     ?>
       <h1>Comité exécutif</h1>
 
-      <div class="comite__contenu">
+      <div class="comite-contenu">
 
         <!-- Liste des postes avec flèches -->
-        <nav class="comite__postes" aria-label="Postes du comité exécutif" data-vcarousel>
-          <button type="button" class="comite__fleche comite__fleche--haut" aria-label="Poste précédent">▲</button>
+        <nav class="comite-postes" aria-label="Postes du comité exécutif" data-vcarousel>
+          <button type="button" class="comite-fleche comite-fleche--haut" aria-label="Poste précédent">▲</button>
 
-          <ul class="comite__liste">
+          <ul class="comite-liste">
             <?php $i = 0; while ($the_query->have_posts()) : $the_query->the_post(); ?>
               <?php
               $image  = get_field('image_comite');
@@ -45,24 +45,24 @@ $the_query = new WP_Query([
             <?php endwhile; ?>
           </ul>
 
-          <button type="button" class="comite__fleche comite__fleche--bas" aria-label="Poste suivant">▼</button>
+          <button type="button" class="comite-fleche comite-fleche--bas" aria-label="Poste suivant">▼</button>
         </nav>
 
         <!-- Photo (first person, then filled by the script) -->
-        <div class="comite__photo">
+        <div class="comite-photo">
           <img src="<?php echo esc_url(get_field('image_comite', $first)); ?>"
                alt="Photo de <?php echo esc_attr($first_name); ?>">
         </div>
 
         <!-- Informations -->
-        <article class="comite__infos">
-          <div class="comite__labels">
-            <h2 class="comite__nom"><?php echo esc_html($first_name); ?></h2>
-            <p class="comite__role"><?php echo esc_html(get_field('role_comite', $first)); ?></p>
-            <p class="comite__poste"><?php echo esc_html(get_field('poste_comite', $first)); ?></p>
+        <article class="comite-infos">
+          <div class="comite-labels">
+            <h2 class="comite-nom"><?php echo esc_html($first_name); ?></h2>
+            <p class="comite-role"><?php echo esc_html(get_field('role_comite', $first)); ?></p>
+            <p class="comite-poste"><?php echo esc_html(get_field('poste_comite', $first)); ?></p>
           </div>
 
-          <div class="comite__texte">
+          <div class="comite-texte">
             <?php echo wpautop(esc_html(get_field('description_comite', $first))); ?>
           </div>
         </article>

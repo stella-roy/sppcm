@@ -43,9 +43,9 @@
   cursor: default;
 }
 
-.comite__photo img,
-.comite__labels,
-.comite__texte {
+.comite-photo img,
+.comite-labels,
+.comite-texte {
   transition: opacity 0.2s ease;
 }
 
@@ -69,3 +69,289 @@
     flex-shrink: 0;
   }
 }
+
+.comite-contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.2rem;
+  row-gap: 1.5rem;
+  align-items: start;
+  padding-left: 30px;
+}
+
+.comite h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.comite-infos {
+  display: contents;
+}
+
+.comite-labels {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.comite-labels h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.comite-photo {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.comite-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+
+.comite-poste {
+  font-weight: normal;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.comite-postes {
+  display: none;
+}
+
+.comite-role,
+.comite-texte {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.comite-texte p {
+  font-size: 0.9rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .comite-contenu {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+    row-gap: 2rem;
+    padding: 0 30px;
+  }
+
+  .comite-fleche {
+    background: none;
+    box-shadow: none;
+    color: #96211c;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .comite-fleche--haut::before {
+    content: "◀";
+  }
+
+  .comite-fleche--bas::before {
+    content: "▶";
+  }
+
+  .comite-infos {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .comite-labels h2 {
+    font-size: 2rem;
+  }
+
+  .comite-liste {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem;
+    flex: 1;
+    padding: 0;
+    margin: 0;
+  }
+
+  .comite-liste li {
+    flex: 1;
+    min-width: 0;
+    background: #d9d9d9;
+  }
+
+  .comite-liste .img-liste {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 6.5rem;
+    object-fit: cover;
+  }
+
+  .comite-postes {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .comite-photo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .comite-contenu {
+    display: grid;
+    grid-template-columns:
+      135px
+      minmax(220px, 250px)
+      minmax(120px, 140px)
+      minmax(180px, 1fr);
+    column-gap: 2rem;
+    row-gap: 0;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .comite-fleche {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: none;
+    box-shadow: none;
+    color: #96211c;
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .comite-fleche--bas {
+    bottom: -50px;
+    padding-left: 55px;
+    padding-right: 55px;
+  }
+
+  .comite-fleche--bas::before {
+    content: "▼";
+  }
+
+  .comite-fleche--haut {
+    top: -50px;
+    padding-left: 55px;
+    padding-right: 55px;
+  }
+
+  .comite-fleche--haut::before {
+    content: "▲";
+  }
+
+  .comite h1 {
+    margin-bottom: 3rem;
+  }
+
+  .comite-infos {
+    display: contents;
+  }
+
+  .comite-labels {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 2rem 0;
+    box-sizing: border-box;
+  }
+
+  .comite-labels h2 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  .comite-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .comite-liste li {
+    display: block;
+    width: 100%;
+    height: 95px;
+    background: #d9d9d9;
+  }
+
+  .comite-liste li.actif {
+    height: 205px;
+    background: #d9d9d9;
+  }
+
+  .comite-liste .img-liste {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .comite-poste,
+  .comite-role {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .comite-postes {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    gap: 0;
+  }
+
+  .comite-photo {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .comite-photo img {
+    width: 100%;
+    aspect-ratio: 0.7 / 1;
+    object-fit: cover;
+  }
+
+  .comite-texte {
+    grid-column: 4;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .comite-texte p {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+}
+
