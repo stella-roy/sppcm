@@ -42,6 +42,11 @@ get_header();
             <div class="filtre-hidden">
                 <div class="filtre-option">2025-2026</div>
                 <div class="filtre-option">2024-2025</div>
+                <div class="filtre-option">2023-2024</div>
+                <div class="filtre-option">2022-2023</div>
+                <div class="filtre-option">2021-2022</div>
+                <div class="filtre-option">2020-2021</div>
+                <div class="filtre-option">2019-2020</div>
             </div>
             </div>
         </div>
