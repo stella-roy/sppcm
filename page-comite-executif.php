@@ -8,7 +8,7 @@ $the_query = new WP_Query([
 ?>
 <!-- généré avec claude -->
 <main>
-  <section class="comite wrapper">
+  <section class="comite">
     <?php if ($the_query->have_posts()) :
       $first = $the_query->posts[0]->ID;
       $first_name = trim(get_field('prenom_comite', $first) . ' ' . get_field('nom_comite', $first));

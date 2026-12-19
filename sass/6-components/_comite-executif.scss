@@ -1,3 +1,5 @@
+@use "../1-settings/variables" as *;
+
 /* Wrapper doesn't affect the grid; only the selected one is shown */
 // généré avec claude
 .comite-membre {
@@ -93,7 +95,6 @@
 
 .comite h1 {
   text-align: center;
-  margin-bottom: 2rem;
 }
 
 .comite-infos {
@@ -103,12 +104,15 @@
 .comite-labels {
   grid-column: 2;
   grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
 .comite-labels h2 {
   font-size: 1.6rem;
   line-height: 1.2;
-  margin-bottom: 1.5rem;
 }
 
 .comite-photo {
@@ -126,7 +130,6 @@
 .comite-poste {
   font-weight: normal;
   font-size: 1rem;
-  margin-bottom: 1.2rem;
 }
 
 .comite-postes {
@@ -147,11 +150,13 @@
 
 @media (min-width: 768px) {
   .comite-postes .comite-role {
-    color: red;
+    color: $bg_color;
     position: absolute;
-    transform: translateY(-100%);
+    transform: translateY(-110%);
     width: 10%;
-    font-size: 16px;
+    font-size: 10px;
+    font-weight: $font_bold;
+    background-color: #821c186e;
   }
 
   .comite-contenu {
@@ -184,6 +189,7 @@
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    padding: 2rem;
   }
 
   .comite-labels h2 {
@@ -196,21 +202,16 @@
     flex-direction: row;
     gap: 0.6rem;
     flex: 1;
-    padding: 0;
-    margin: 0;
   }
 
   .comite-liste li {
-    flex: 1;
     min-width: 0;
   }
 
   .comite-liste .img-liste {
     display: block;
-    width: 100%;
     height: 100%;
     min-height: 6.5rem;
-    object-fit: cover;
   }
 
   .comite-postes {
@@ -283,6 +284,7 @@
   .comite-infos {
     display: contents;
   }
+  
 
   .comite-labels {
     grid-column: 3;
@@ -345,6 +347,11 @@
     gap: 0;
   }
 
+  .comite-postes .comite-role {
+    transform: translateY(-110%);
+    width: 100%;
+    font-size: 10px;
+}
   .comite-photo {
     grid-column: 2;
     grid-row: 1;
