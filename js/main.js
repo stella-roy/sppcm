@@ -85,12 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const up = root.querySelector('.comite-fleche--haut');
   const down = root.querySelector('.comite-fleche--bas');
 
-  const photo = scope.querySelector('.comite-photo img');
-  const labels = scope.querySelector('.comite-labels');
-  const nom = scope.querySelector('.comite-nom');
-  const role = scope.querySelector('.comite-role');
-  const poste = scope.querySelector('.comite-poste');
-  const texte = scope.querySelector('.comite-texte');
+ const photo = scope.querySelector('.comite-photo img');
+const labels = scope.querySelector('.comite-labels');
+const nom = scope.querySelector('.comite-labels .comite-nom');
+const role = scope.querySelector('.comite-labels .comite-role');
+const poste = scope.querySelector('.comite-labels .comite-poste');
+const texte = scope.querySelector('.comite-texte');
   const fade = [photo, labels, texte];
 
   let index = 0;

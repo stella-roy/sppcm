@@ -151,9 +151,9 @@
 @media (min-width: 768px) {
   .comite-postes .comite-role {
     color: $bg_color;
-    position: absolute;
-    transform: translateY(-110%);
-    width: 10%;
+    // position: absolute;
+    transform: translateY(-100%);
+    // width: 10%;
     font-size: 10px;
     font-weight: $font_bold;
     background-color: #821c186e;
@@ -173,6 +173,7 @@
     color: #96211c;
     font-size: 1.5rem;
     margin: 0;
+    visibility: hidden;
   }
 
   .comite-fleche--haut::before {
@@ -221,12 +222,28 @@
     flex-direction: row;
     align-items: stretch;
     gap: 0.6rem;
+    overflow: hidden;
   }
 
   .comite-photo {
     grid-column: 1;
     grid-row: 1;
   }
+
+  @media (min-width: 768px) {
+  .comite-liste li {
+    flex: 1 1 0;          /* equal widths */
+    min-width: 0;
+    aspect-ratio: 1 / 1;  /* equal heights */
+  }
+
+  .comite-liste .img-liste {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* crops instead of stretching */
+  }
+}
 }
 
 @media (min-width: 1024px) {
@@ -245,16 +262,14 @@
   }
 
   .comite-fleche {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     background: none;
     box-shadow: none;
     color: #96211c;
     font-size: 1.5rem;
     margin: 0;
-    padding: 0;
+    padding: 1rem;
     z-index: 2;
+    visibility: visible;
   }
 
   .comite-fleche--bas {

@@ -36,7 +36,7 @@ $the_query = new WP_Query([
                   data-poste="<?php echo esc_attr(get_field('poste_comite')); ?>"
                   data-description="<?php echo esc_attr(get_field('description_comite')); ?>">
                 <a href="#"<?php echo $i === 0 ? ' aria-current="true"' : ''; ?>>
-                  <img src="<?php echo esc_url($image); ?>"
+                  <img class="img-liste" src="<?php echo esc_url($image); ?>"
                        alt="Photo de <?php echo esc_attr(trim($prenom . ' ' . $nom)); ?>">
                   <p class="comite-role"><?php echo esc_html(get_field('role_comite')); ?></p>
                 </a>
