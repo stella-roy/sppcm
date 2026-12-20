@@ -34,7 +34,7 @@ get_header();
 
             <h2>Infolettres</h2>
 
-            <div class="btn-archive-container">
+            <!-- <div class="btn-archive-container">
             <input type="checkbox" id="f-design" class="filtre-input">
             <label for="f-design">
                 <div class="btn-filtre">2026-2027</div>
@@ -48,7 +48,7 @@ get_header();
                 <div class="filtre-option">2020-2021</div>
                 <div class="filtre-option">2019-2020</div>
             </div>
-            </div>
+            </div> -->
         </div>
 
         <!-- Conteneur de tailles adaptatifs -->

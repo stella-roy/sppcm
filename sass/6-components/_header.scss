@@ -1,5 +1,10 @@
 @use "../1-settings/variables" as *;
 
+html:has(.cc-burger:checked),
+html:has(.cc-burger:checked) body {
+  overflow: hidden;
+}
+
 header {
   align-items: center;
   background: linear-gradient(
@@ -68,7 +73,7 @@ header .bouton {
   color: $tertiary_color;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: calc(100dvh - 78px);
   left: 0;
   overflow-x: visible;
   position: fixed;
@@ -78,6 +83,12 @@ header .bouton {
   transition: translate 500ms ease-in-out;
   width: 100%;
   z-index: 2;
+  scrollbar-width: none;
+}
+
+.navigation .menu-menu-principal-container
+{
+  scrollbar-width: none;
 }
 
 .menu-item-has-children,
@@ -124,6 +135,7 @@ header .bouton {
   margin: 0;
   overflow-x: visible;
   width: 100%;
+  scrollbar-width: none;
 }
 
 .menu li {
@@ -141,6 +153,7 @@ header .bouton {
   align-items: center;
   justify-content: center;
   column-gap: 0.5rem;
+  overflow-y: visible;
 }
 
 .menu-item-has-children > a {
@@ -248,17 +261,9 @@ header .custom-logo {
   display: none;
 }
 
-// Fix pour google chrome où le header est sous le menu de navigation 
-// Généré par Gemini
-@media (max-width: 767px) {
-  body.admin-bar .navigation {
-    top: calc(78px + 46px);
-  }
-
   body.admin-bar .cc-search:checked ~ .navigation {
     top: calc(78px + 46px + 72px);
   }
-}
 
 /* Tablette */
 
@@ -268,13 +273,13 @@ header .custom-logo {
     margin: 0;
   }
 
-  body.admin-bar .navigation {
-  top: 0;
-}
+//   body.admin-bar .navigation {
+//   top: 0;
+// }
 
-body.admin-bar .cc-search:checked ~ .navigation {
-  top: calc(78px + 46px + 72px);
-}
+// body.admin-bar .cc-search:checked ~ .navigation {
+//   top: calc(78px + 46px + 72px);
+// }
 
   header {
     background:
